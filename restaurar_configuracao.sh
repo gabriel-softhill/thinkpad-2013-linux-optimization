@@ -17,15 +17,27 @@ if [ ! -f ./xbindkeysrc.funcionando ]; then
     exit 1
 fi
 
+echo "✅ Configuração funcional encontrada:"
+echo "   $(ls -lh xbindkeysrc.funcionando | awk '{print $5, $6, $7, $8, $9}')"
+
 # Parar xbindkeys atual
+echo ""
 echo "1. Parando xbindkeys atual..."
 killall xbindkeys 2>/dev/null || true
 sleep 2
 
+# Verificar se não há processos duplicados
+XBD_COUNT=$(pgrep xbindkeys | wc -l)
+if [ "$XBD_COUNT" -gt 0 ]; then
+    echo "   ⚠️  Ainda há $XBD_COUNT processo(s) - limpando..."
+    killall -9 xbindkeys 2>/dev/null || true
+    sleep 2
+fi
+
 # Restaurar configuração
 echo "2. Restaurando configuração funcional..."
 cp ./xbindkeysrc.funcionando ~/.xbindkeysrc
-echo "   ✓ ~/.xbindkeysrc restaurado"
+echo "   ✓ ~/.xbindkeysrc restaurado (configuração que estava funcionando)"
 
 # Iniciar xbindkeys
 echo "3. Iniciando xbindkeys..."
