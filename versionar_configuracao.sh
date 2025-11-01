@@ -23,18 +23,23 @@ fi
 git add xbindkeysrc.funcionando .gitignore
 git add *.sh 2>/dev/null || true
 
-# Commit
-MENSAGEM="Configuração funcionando - $(date '+%Y-%m-%d %H:%M:%S')"
-git commit -m "$MENSAGEM" 2>/dev/null
-
-if [ $? -eq 0 ]; then
-    echo "✅ Commit criado: $MENSAGEM"
-    echo ""
-    echo "📋 Status atual:"
-    git log --oneline -3 2>/dev/null || echo "   (sem histórico ainda)"
-else
+# Commit (apenas se houver mudanças)
+if git diff --staged --quiet; then
     echo "⚠️  Nenhuma mudança para commitar"
+else
+    MENSAGEM="Configuração funcionando - $(date '+%Y-%m-%d %H:%M:%S')"
+    git commit -m "$MENSAGEM" 2>/dev/null
+    
+    if [ $? -eq 0 ]; then
+        echo "✅ Commit criado: $MENSAGEM"
+    else
+        echo "⚠️  Erro ao criar commit"
+    fi
 fi
+
+echo ""
+echo "📋 Status atual:"
+git log --oneline -3 2>/dev/null || echo "   (sem histórico ainda)"
 
 echo ""
 echo "✅ CONFIGURAÇÃO VERSIONADA!"
