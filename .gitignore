@@ -1,9 +1,20 @@
+# Logs
 *.log
-*.tmp
 /tmp/
+*.tmp
+
+# Backup
+backups/
+backups_old/
+
+# Temporários
 *.swp
 *~
 .DS_Store
+
+# Monitoramento
 monitor*.log
 xbindkeys*.log
-backups/
+
+# Arquivos específicos (mas manter xbindkeysrc.funcionando)
+# ~/.xbindkeysrc não está aqui porque está no home do usuário
