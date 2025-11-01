@@ -6,3 +6,4 @@
 .DS_Store
 monitor*.log
 xbindkeys*.log
+backups/
