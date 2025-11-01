@@ -1,0 +1,9 @@
+# Configuração MUITO SIMPLES para testar
+
+# Ctrl+Insert - Copiar (sabemos que funciona)
+"xclip -selection primary -o 2>/dev/null | xclip -selection clipboard -i 2>/dev/null"
+  Control + Insert
+
+# Shift+Insert - Colar (sabemos que funciona)
+"xclip -selection clipboard -o 2>/dev/null | xdotool type --clearmodifiers --delay 1 --file - 2>/dev/null"
+  Shift + Insert
